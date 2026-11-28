@@ -5,7 +5,7 @@ export const person = {
   github: 'https://github.com/1AbdullahButt',
   linkedin: 'https://www.linkedin.com/in/mabdullahbutt/',
   // Public Upwork profile. Leave empty to hide it everywhere.
-  upwork: '',
+  upwork: 'https://www.upwork.com/freelancers/~012d3c980359c6c47d',
 };
 
 export const title = 'Muhammad Abdullah Butt, AI Product Engineer';
