@@ -1,0 +1,268 @@
+---
+import { person, title, description, fixes, projects, stack } from '../data/site.js';
+import { getStats } from '../data/stats.js';
+
+const stats = await getStats();
+const canonical = new URL('/', Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+const sameAs = [person.github, person.linkedin, person.upwork].filter(Boolean);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical,
+  name: title,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${canonical}#person`,
+    name: person.name,
+    alternateName: person.alternateName,
+    jobTitle: person.jobTitle,
+    description,
+    url: canonical,
+    image: ogImage,
+    sameAs,
+    knowsAbout: ['AI engineering', 'LLM applications', 'Voice AI', 'AI agents', 'Open source', 'Python', 'TypeScript'],
+  },
+};
+const fmtDate = new Date(stats.asOf + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const searchUrl = 'https://github.com/search?q=author%3A1AbdullahButt+is%3Apr+is%3Amerged+-user%3A1AbdullahButt&type=pullrequests';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="author" content={person.name} />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e1110" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content={person.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${person.name}, AI Product Engineer. ${stats.prs} fixes merged upstream across ${stats.projects} open-source projects.`} />
+  <meta property="profile:first_name" content="Muhammad Abdullah" />
+  <meta property="profile:last_name" content="Butt" />
+  <meta property="profile:username" content="1AbdullahButt" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <style is:global>
+    :root {
+      --bg: #f6f4ef; --surface: #ffffff; --ink: #15181a; --muted: #5a6066;
+      --line: #e3dfd6; --accent: #0f5c4c; --accent-soft: #e2efe9; --focus: #0f5c4c;
+      --mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1110; --surface: #161a19; --ink: #ecebe6; --muted: #9ba39f;
+        --line: #262c2a; --accent: #6fd3b4; --accent-soft: #15302a; --focus: #6fd3b4;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1110; --surface: #161a19; --ink: #ecebe6; --muted: #9ba39f;
+      --line: #262c2a; --accent: #6fd3b4; --accent-soft: #15302a; --focus: #6fd3b4;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 17px/1.6 var(--sans); text-rendering: optimizeLegibility;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+    .skip, .sr-only { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .skip:focus { left: 16px; top: 16px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+
+    header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; flex-wrap: wrap; }
+    .brand { font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+    nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+    nav a:hover { color: var(--ink); }
+
+    .hero { padding: 56px 0 40px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--accent); background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; margin: 0 0 22px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 10px; font-weight: 750; }
+    .role { font-size: clamp(1.25rem, 3vw, 1.6rem); color: var(--muted); margin: 0 0 26px; font-weight: 500; letter-spacing: -0.01em; }
+    .lede { font-size: 1.15rem; max-width: 62ch; margin: 0 0 14px; }
+    .lede + p { color: var(--muted); max-width: 62ch; margin: 0; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+    .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn:hover { text-decoration: none; border-color: var(--ink); }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin: 8px 0 8px; }
+    .stat { padding: 20px 18px; border-left: 1px solid var(--line); }
+    .stat:first-child { border-left: 0; }
+    .stat b { display: block; font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 14px; }
+    .asof { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+    section { padding: 48px 0 8px; }
+    h2 { font-size: 1.55rem; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 24px; max-width: 64ch; }
+
+    ol.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: s; }
+    ol.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 15px; }
+    ol.steps li::before { content: counter(s); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+
+    ul.fixes { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+    ul.fixes li { display: grid; grid-template-columns: 250px 1fr; gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    ul.fixes a { font-family: var(--mono); font-size: 14px; word-break: break-word; }
+    ul.fixes p { margin: 0; }
+    .more { margin-top: 16px; color: var(--muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    article.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    article.card h3 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag { font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); padding: 1px 8px; border-radius: 999px; }
+    article.card p { margin: 0; }
+    .stackline { color: var(--muted); font-size: 14px; }
+    .links { display: flex; gap: 16px; margin-top: auto; padding-top: 6px; font-size: 15px; font-weight: 600; }
+
+    ul.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    ul.chips li { border: 1px solid var(--line); background: var(--surface); padding: 5px 12px; border-radius: 999px; font-size: 14px; }
+
+    footer { padding: 56px 0 48px; margin-top: 48px; border-top: 1px solid var(--line); }
+    footer .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    footer small { display: block; color: var(--muted); margin-top: 28px; }
+
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      ol.steps { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      ul.fixes li { grid-template-columns: 1fr; }
+      .hero { padding-top: 32px; }
+      nav ul { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/">Abdullah Butt</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#open-source">Open source</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to remote AI Product Engineer roles</p>
+        <h1 id="name">{person.name}</h1>
+        <p class="role">AI Product Engineer</p>
+        <p class="lede">I find bugs in the AI tools that companies rely on and send the fixes upstream, and I build AI products end to end, from voice input to the database.</p>
+        <p>I come from fintech operations, where I built integrations that saved staff hours every workday, so I build for real business problems.</p>
+        <div class="cta">
+          <a class="btn primary" href={person.github} rel="me">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href={person.linkedin} rel="me">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          {person.upwork && (
+            <a class="btn" href={person.upwork} rel="me">Upwork</a>
+          )}
+        </div>
+      </section>
+
+      <div class="stats" role="list" aria-label="Open-source record">
+        <div class="stat" role="listitem"><b>{stats.prs}</b><span>fixes merged upstream</span></div>
+        <div class="stat" role="listitem"><b>{stats.projects}</b><span>open-source projects</span></div>
+        <div class="stat" role="listitem"><b>200+</b><span>code reviews given</span></div>
+        <div class="stat" role="listitem"><b>13</b><span>merged at Microsoft</span></div>
+      </div>
+      <p class="asof">Merged pull requests to other people's projects, counted from GitHub on {fmtDate}.</p>
+
+      <section id="open-source" aria-labelledby="os-h">
+        <h2 id="os-h">Open-source fixes</h2>
+        <p class="sub">Companies like Microsoft, Google and NVIDIA publish the code behind their AI tools so anyone can improve it. I find bugs in that code and fix them. When the maintainers merge a fix, everyone who uses the tool gets it.</p>
+
+        <ol class="steps" aria-label="How a fix gets made">
+          <li>Spot a bug in a popular AI tool and reproduce it, usually in a clean container pinned to the project's versions.</li>
+          <li>Prove it with a regression test that fails on the original code.</li>
+          <li>Fix it with a small diff that follows the project's rules, and watch the test pass.</li>
+          <li>The maintainers review and merge it, so every user gets the fix.</li>
+        </ol>
+
+        <h3 style="margin:34px 0 12px;font-size:1.1rem">Recent merged fixes</h3>
+        <ul class="fixes">
+          {fixes.map((f) => (
+            <li><a href={f.url}>{f.ref}</a><p>{f.text}</p></li>
+          ))}
+        </ul>
+        <p class="more">Also 7 merged in <a href="https://github.com/microsoft/TokenEconomizer/pulls?q=is%3Apr+author%3A1AbdullahButt+is%3Amerged">microsoft/TokenEconomizer</a> and 6 in <a href="https://github.com/microsoft/SkillOpt/pulls?q=is%3Apr+author%3A1AbdullahButt+is%3Amerged">microsoft/SkillOpt</a>. I've also reviewed pull requests in google/adk-python, langchain, haystack, microsoft/agent-framework, pipecat, livekit/agents and speechbrain. <a href={searchUrl}>See every merged fix on GitHub</a>.</p>
+      </section>
+
+      <section id="projects" aria-labelledby="pr-h">
+        <h2 id="pr-h">What I've built</h2>
+        <p class="sub">AI products built end to end: apps you can talk to, an assistant that answers WhatsApp messages, and a tool that reads invoices.</p>
+        <div class="grid">
+          {projects.map((p) => (
+            <article class="card">
+              <h3>{p.name}{p.tag && <span class="tag">{p.tag}</span>}</h3>
+              <p>{p.what}</p>
+              <p class="stackline">{p.stack}</p>
+              <div class="links">
+                <a href={p.repo}>Code<span class="sr-only"> for {p.name}</span></a>
+                {p.demo && <a href={p.demo}>Live demo<span class="sr-only"> of {p.name}</span></a>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="st-h">
+        <h2 id="st-h">Stack</h2>
+        <ul class="chips">
+          {stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <h2>Hiring for an AI Product Engineer?</h2>
+      <p class="sub" style="margin:0">I'm open to remote roles. The quickest way to reach me is a message on LinkedIn.</p>
+      <div class="row">
+        <a class="btn primary" href={person.linkedin} rel="me">Message me on LinkedIn</a>
+        <a class="btn" href={person.github} rel="me">github.com/1AbdullahButt</a>
+        {person.upwork && <a class="btn" href={person.upwork} rel="me">Hire me on Upwork</a>}
+      </div>
+      <small>© {new Date().getFullYear()} {person.name}. Also known as Abdullah Butt and 1AbdullahButt on GitHub.</small>
+    </footer>
+  </div>
+</body>
+</html>
