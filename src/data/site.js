@@ -35,27 +35,27 @@ export const projects = [
     stack: 'FastAPI · AWS Lambda, SQS with dead-letter queues, DynamoDB, S3 · n8n · 99 of 108 invoice fields extracted correctly',
   },
   {
-    name: 'Stoke', image: 'stoke', alt: 'Stoke app screens: a dashboard of calories left today and a voice log being confirmed', repo: 'https://github.com/1AbdullahButt/stoke-showcase',
+    name: 'Stoke', image: 'stoke', pos: '78% 0', alt: 'Stoke app screens: a dashboard of calories left today and a voice log being confirmed', repo: 'https://github.com/1AbdullahButt/stoke-showcase',
     what: 'Say what you ate in one sentence, and it logs each item with its calories and protein.',
     stack: 'Expo · Supabase · Groq Whisper speech-to-text',
   },
   {
-    name: 'Fathom AI', image: 'fathom', alt: 'Fathom AI workspace: meeting chapters, a transcript and action items that link to the quote they came from', repo: 'https://github.com/1AbdullahButt/fathom-ai', demo: 'https://fathom-ai-tau.vercel.app',
+    name: 'Fathom AI', image: 'fathom', pos: '38% 0', alt: 'Fathom AI workspace: meeting chapters, a transcript and action items that link to the quote they came from', repo: 'https://github.com/1AbdullahButt/fathom-ai', demo: 'https://fathom-ai-tau.vercel.app',
     what: 'Meeting notes where every point links back to the exact words someone said, so you can check it.',
     stack: 'Next.js · Supabase · AssemblyAI · Groq · no bot joins the call',
   },
   {
-    name: 'LendLoop', image: 'lendloop', alt: 'LendLoop board of tools that neighbours can borrow', repo: 'https://github.com/1AbdullahButt/lendloop', demo: 'https://lendloop-demo.vercel.app',
+    name: 'LendLoop', image: 'lendloop', pos: '0 0', alt: 'LendLoop board of tools that neighbours can borrow', repo: 'https://github.com/1AbdullahButt/lendloop', demo: 'https://lendloop-demo.vercel.app',
     what: 'Neighbours lend each other tools without exposing their personal details.',
     stack: 'Next.js · Clerk roles · Convex · signed, retried n8n webhooks',
   },
   {
-    name: 'SureSend', image: 'suresend', alt: 'SureSend holding a support reply that says 4 business days when the docs now say 1, with a corrected reply suggested', repo: 'https://github.com/1AbdullahButt/suresend', demo: 'https://suresend-demo.vercel.app',
+    name: 'SureSend', image: 'suresend', pos: '100% 0', alt: 'SureSend holding a support reply that says 4 business days when the docs now say 1, with a corrected reply suggested', repo: 'https://github.com/1AbdullahButt/suresend', demo: 'https://suresend-demo.vercel.app',
     what: 'Stops a support reply that contradicts the latest docs, and suggests a correct one before the customer sees it.',
     stack: 'Next.js · TypeScript',
   },
   {
-    name: 'MeowPay', image: 'meowpay', alt: 'MeowPay screens for picking a cat, sending treats, logging a nap and a leaderboard', repo: 'https://github.com/1AbdullahButt/meowpay',
+    name: 'MeowPay', image: 'meowpay', pos: '8% 0', alt: 'MeowPay screens for picking a cat, sending treats, logging a nap and a leaderboard', repo: 'https://github.com/1AbdullahButt/meowpay',
     what: 'A pretend bank for cats, where money is never lost halfway through a transfer.',
     stack: 'FastAPI · SQLite atomic transfers · passes all 25 black-box grader checks',
   },

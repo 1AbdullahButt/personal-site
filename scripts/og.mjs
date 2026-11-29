@@ -1,26 +1,27 @@
-// Renders public/og.png (1200x630) in the site's light editorial style. Run: npm run og -- <prs> <projects>
+// Renders public/og.png (1200x630) in the site's grey and red style. Run: npm run og -- <prs> <projects>
 import { Resvg } from '@resvg/resvg-js';
 import { writeFileSync } from 'node:fs';
 
 const prs = process.argv[2] || '78';
 const projects = process.argv[3] || '49';
-const serif = 'Georgia, Times New Roman, serif';
-const mono = 'Consolas, Courier New, monospace';
+const wide = 'Arial Black, Arial, sans-serif';
+const sans = 'Arial, Helvetica, sans-serif';
+const word = (y, extra) => `<text x="600" y="${y}" text-anchor="middle" font-family="${wide}" font-weight="900" font-size="150" letter-spacing="2" ${extra}>ABDULLAH</text>`;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#f6f2ea"/>
-  <rect x="64" y="64" width="1072" height="502" fill="none" stroke="#ddd5c6" stroke-width="2"/>
-  <text x="112" y="140" font-family="${mono}" font-size="22" letter-spacing="2" fill="#6f6a60">AI PRODUCT ENGINEER</text>
-  <circle cx="452" cy="133" r="6" fill="#1d5c46"/>
-  <text x="470" y="140" font-family="${mono}" font-size="22" letter-spacing="2" fill="#1d5c46">OPEN TO REMOTE ROLES</text>
-  <text x="108" y="262" font-family="${serif}" font-size="92" fill="#1c1a16" letter-spacing="-2">Muhammad Abdullah</text>
-  <text x="108" y="362" font-family="${serif}" font-size="92" font-style="italic" fill="#1d5c46" letter-spacing="-2">Butt</text>
-  <line x1="112" y1="420" x2="1088" y2="420" stroke="#ddd5c6" stroke-width="2"/>
-  <text x="112" y="488" font-family="${serif}" font-size="38" fill="#1c1a16"><tspan fill="#1d5c46">${prs}</tspan> fixes merged into <tspan fill="#1d5c46">${projects}</tspan> open-source projects</text>
-  <text x="112" y="530" font-family="${mono}" font-size="22" fill="#6f6a60">Microsoft · Google · NVIDIA · Grafana</text>
-  <text x="1088" y="530" text-anchor="end" font-family="${mono}" font-size="22" fill="#1d5c46">github.com/1AbdullahButt</text>
+  <rect width="1200" height="630" fill="#dcdcda"/>
+  <rect x="505" y="60" width="190" height="400" fill="#e0482f"/>
+  <g transform="translate(-40 96) skewX(-22) scale(1 0.5)">${word(300, 'fill="none" stroke="#111" stroke-width="2"')}</g>
+  <g transform="translate(60 268) skewX(18) scale(1 0.42)">${word(300, 'fill="none" stroke="#111" stroke-width="2"')}</g>
+  ${word(330, 'fill="#111"')}
+  <text x="80" y="110" font-family="${wide}" font-weight="900" font-size="26" fill="#111">WELCOME, I'M</text>
+  <text x="80" y="500" font-family="${sans}" font-weight="700" font-size="20" letter-spacing="2" fill="#111">MUHAMMAD ABDULLAH BUTT</text>
+  <text x="1120" y="500" text-anchor="end" font-family="${sans}" font-weight="700" font-size="20" letter-spacing="2" fill="#111">AI PRODUCT ENGINEER</text>
+  <rect x="80" y="524" width="1040" height="3" fill="#111"/>
+  <text x="80" y="572" font-family="${sans}" font-size="26" fill="#111">${prs} fixes merged into ${projects} open-source projects</text>
+  <text x="1120" y="572" text-anchor="end" font-family="${sans}" font-size="22" fill="#111">github.com/1AbdullahButt</text>
 </svg>`;
 
-const png = new Resvg(svg, { font: { loadSystemFonts: true, defaultFontFamily: 'Georgia' } }).render().asPng();
+const png = new Resvg(svg, { font: { loadSystemFonts: true, defaultFontFamily: 'Arial' } }).render().asPng();
 writeFileSync(new URL('../public/og.png', import.meta.url), png);
 console.log(`wrote public/og.png (${png.length} bytes)`);
