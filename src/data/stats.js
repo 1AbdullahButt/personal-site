@@ -8,7 +8,7 @@ const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'personal
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
 // "fix(cli): keep the context" -> "Keep the context"
-const tidy = (t) => { const x = t.replace(/^[a-z]+(([^)]*))?!?:s*/i, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
+const tidy = (t) => { const x = t.replace(/^[a-z]+(\([^)]*\))?!?:\s*/i, ''); return x.charAt(0).toUpperCase() + x.slice(1); };
 const plain = new Map(fixes.map((f) => [f.ref, f.text]));
 const fromFixes = () =>
   fixes.map((f) => ({ ref: f.ref, url: f.url, date: f.date, title: f.text })).sort((a, b) => a.date.localeCompare(b.date));
