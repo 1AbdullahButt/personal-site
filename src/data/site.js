@@ -13,7 +13,7 @@ export const description =
   'Muhammad Abdullah Butt (1AbdullahButt) is an AI Product Engineer who fixes bugs in AI tools used by Microsoft, Google, NVIDIA and Grafana and sends the fixes upstream, and builds AI products end to end. Open to remote roles.';
 
 // Used when the GitHub API is unreachable at build time.
-export const fallbackStats = { prs: 76, projects: 48, asOf: '2026-11-27' };
+export const fallbackStats = { prs: 80, projects: 51, asOf: '2026-11-30' };
 
 export const fixes = [
   { date: '2026-11-28', ref: 'neuml/txtai#1695', url: 'https://github.com/neuml/txtai/pull/1695', text: 'An AI search engine silently dropped stored values that were empty or zero, and crashed on arrays' },
@@ -29,38 +29,38 @@ export const fixes = [
 
 export const projects = [
   {
-    name: 'WhatsApp, AWS and n8n agents', tag: 'demo',
+    name: 'WhatsApp, AWS and n8n agents', short: 'Repairs reported by voice note', tag: 'demo',
     repo: 'https://github.com/1AbdullahButt/whatsapp-aws-n8n-agents',
     what: 'Tenants report a repair by WhatsApp text or voice note and get a ticket back. A second agent reads supplier invoices and flags duplicates.',
     stack: 'FastAPI · AWS Lambda, SQS with dead-letter queues, DynamoDB, S3 · n8n · 99 of 108 invoice fields extracted correctly',
   },
   {
-    name: 'Stoke', image: 'stoke', pos: '78% 0', alt: 'Stoke app screens: a dashboard of calories left today and a voice log being confirmed', repo: 'https://github.com/1AbdullahButt/stoke-showcase',
+    name: 'Stoke', short: 'Log a meal by saying it', image: 'stoke', pos: '78% 0', alt: 'Stoke app screens: a dashboard of calories left today and a voice log being confirmed', repo: 'https://github.com/1AbdullahButt/stoke-showcase',
     what: 'Say what you ate in one sentence, and it logs each item with its calories and protein.',
     stack: 'Expo · Supabase · Groq Whisper speech-to-text',
   },
   {
-    name: 'Fathom AI', image: 'fathom', pos: '38% 0', alt: 'Fathom AI workspace: meeting chapters, a transcript and action items that link to the quote they came from', repo: 'https://github.com/1AbdullahButt/fathom-ai', demo: 'https://fathom-ai-tau.vercel.app',
+    name: 'Fathom AI', short: 'Notes you can check against what was said', image: 'fathom', pos: '38% 0', alt: 'Fathom AI workspace: meeting chapters, a transcript and action items that link to the quote they came from', repo: 'https://github.com/1AbdullahButt/fathom-ai', demo: 'https://fathom-ai-tau.vercel.app',
     what: 'Meeting notes where every point links back to the exact words someone said, so you can check it.',
     stack: 'Next.js · Supabase · AssemblyAI · Groq · no bot joins the call',
   },
   {
-    name: 'LendLoop', image: 'lendloop', pos: '0 0', alt: 'LendLoop board of tools that neighbours can borrow', repo: 'https://github.com/1AbdullahButt/lendloop', demo: 'https://lendloop-demo.vercel.app',
+    name: 'LendLoop', short: 'Neighbours lend tools, privately', image: 'lendloop', pos: '0 0', alt: 'LendLoop board of tools that neighbours can borrow', repo: 'https://github.com/1AbdullahButt/lendloop', demo: 'https://lendloop-demo.vercel.app',
     what: 'Neighbours lend each other tools without exposing their personal details.',
     stack: 'Next.js · Clerk roles · Convex · signed, retried n8n webhooks',
   },
   {
-    name: 'SureSend', image: 'suresend', pos: '100% 0', alt: 'SureSend holding a support reply that says 4 business days when the docs now say 1, with a corrected reply suggested', repo: 'https://github.com/1AbdullahButt/suresend', demo: 'https://suresend-demo.vercel.app',
+    name: 'SureSend', short: 'Stops replies that contradict the docs', image: 'suresend', pos: '100% 0', alt: 'SureSend holding a support reply that says 4 business days when the docs now say 1, with a corrected reply suggested', repo: 'https://github.com/1AbdullahButt/suresend', demo: 'https://suresend-demo.vercel.app',
     what: 'Stops a support reply that contradicts the latest docs, and suggests a correct one before the customer sees it.',
     stack: 'Next.js · TypeScript',
   },
   {
-    name: 'MeowPay', image: 'meowpay', pos: '8% 0', alt: 'MeowPay screens for picking a cat, sending treats, logging a nap and a leaderboard', repo: 'https://github.com/1AbdullahButt/meowpay',
+    name: 'MeowPay', short: 'A bank for cats that never loses money', image: 'meowpay', pos: '8% 0', alt: 'MeowPay screens for picking a cat, sending treats, logging a nap and a leaderboard', repo: 'https://github.com/1AbdullahButt/meowpay',
     what: 'A pretend bank for cats, where money is never lost halfway through a transfer.',
     stack: 'FastAPI · SQLite atomic transfers · passes all 25 black-box grader checks',
   },
   {
-    name: 'AI Voice Orders', repo: 'https://github.com/1AbdullahButt/AI-Voice-Order-Management',
+    name: 'AI Voice Orders', short: 'Phones customers and updates the order', repo: 'https://github.com/1AbdullahButt/AI-Voice-Order-Management',
     what: 'Phones customers, listens to their answer and updates their order.',
     stack: 'Flask · Twilio · Whisper · GPT-4o',
   },
