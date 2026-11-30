@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/csp.mjs",
+    "build": "astro build && node scripts/links.mjs && node scripts/csp.mjs",
     "preview": "astro preview",
     "og": "node scripts/og.mjs"
   },
