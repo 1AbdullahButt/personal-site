@@ -10,7 +10,7 @@ export const person = {
 
 export const title = 'Muhammad Abdullah Butt, AI Product Engineer';
 export const description =
-  'Muhammad Abdullah Butt (1AbdullahButt) is an AI Product Engineer who fixes bugs in AI tools used by Microsoft, Google, NVIDIA and Grafana and sends the fixes upstream, and builds AI products end to end. Open to remote roles.';
+  'Muhammad Abdullah Butt, AI Product Engineer open to remote roles. Builds voice AI products, with 80+ fixes merged into AI tools at Google, NVIDIA and Microsoft.';
 
 // Used when the GitHub API is unreachable at build time.
 export const fallbackStats = { prs: 80, projects: 51, asOf: '2026-11-30' };

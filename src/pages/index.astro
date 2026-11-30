@@ -15,7 +15,7 @@ const shots = import.meta.glob('../assets/projects/*.png', { eager: true, import
 const shot = (key) => (key ? shots[`../assets/projects/${key}.png`] : undefined);
 
 // Projects as video chapters, in the order they play.
-const order = ['Stoke', 'Fathom AI', 'WhatsApp, AWS and n8n agents', 'SureSend', 'LendLoop', 'MeowPay', 'AI Voice Orders'];
+const order = ['Fathom AI', 'SureSend', 'LendLoop', 'Stoke', 'MeowPay', 'WhatsApp, AWS and n8n agents', 'AI Voice Orders'];
 const chapters = order.map((n) => projects.find((p) => p.name === n)).filter(Boolean)
   .concat(projects.filter((p) => !order.includes(p.name)));
 const chapterTs = (i) => { const s = i * 71 + (i ? 1 : 0); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
@@ -148,13 +148,18 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
     @keyframes talk { 50% { transform: scale(1.08); opacity: .55; } }
     .speaker b { display: block; margin-top: 18px; font: 500 12px/1 var(--mono); letter-spacing: .08em; }
     .speaker p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--soft); }
+    .live { display: inline-flex; align-items: center; gap: 8px; }
+    .who { grid-column: 2; margin: 0 0 clamp(6px, 1.2vw, 18px); font-weight: 700; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.3; letter-spacing: -0.01em; }
+    .who span { font-weight: 500; color: var(--redtext); }
+    .who span::before { content: '·'; margin: 0 .5em; color: var(--ghost); }
     .transcript { grid-column: 2 / 4; display: grid; grid-template-columns: 120px minmax(0, 1fr); row-gap: clamp(4px, .9vw, 14px); }
     .ts { font: 400 13px/1 var(--mono); color: var(--mute); padding-top: .9em; }
-    .cap { margin: 0; font-weight: 600; font-size: clamp(38px, 5.15vw, 74px); line-height: 1.02; letter-spacing: -0.035em; }
+    .cap { margin: 0; font-weight: 600; font-size: clamp(32px, 3.9vw, 58px); line-height: 1.04; letter-spacing: -0.035em; }
     .caret { display: inline-block; width: .08em; height: .86em; margin-left: .12em; vertical-align: -.08em; background: var(--red); animation: blink 1s steps(1) infinite; }
 
-    .wavewrap { position: relative; margin-top: clamp(48px, 6vw, 80px); }
-    .wave { display: flex; align-items: center; gap: clamp(2px, .42vw, 6px); height: 112px; }
+    .wavewrap { position: relative; margin-top: clamp(32px, 3.6vw, 52px); }
+    .wavehint { margin: 0 0 10px; text-align: right; font: 400 12px/1 var(--mono); color: var(--mute); }
+    .wave { display: flex; align-items: center; gap: clamp(2px, .42vw, 6px); height: 88px; }
     .wave > * { flex: 1 1 0; min-width: 2px; height: calc(var(--h) * 1%); border-radius: 99px; background: var(--ink); transform-origin: 50% 50%; transition: background .15s; }
     .wave > a:hover { background: var(--red); }
     .wave > .last { background: var(--red); }
@@ -162,11 +167,12 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
     .tip.show { opacity: 1; transform: none; }
     .tip b { display: block; font: 500 11px/1.4 var(--mono); }
     .tip span { display: block; font-size: 13px; line-height: 1.35; color: #cfccc5; margin-top: 2px; }
-    .herofoot { display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 56px); padding: 32px 0 48px; }
+    .herofoot { display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 56px); padding: 26px 0 44px; }
     .stat { display: flex; align-items: center; gap: 14px; }
     .stat b { font-size: 44px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
     .stat span { font-size: 14px; line-height: 1.45; color: var(--soft); }
-    .herofoot .pill { margin-left: auto; }
+    .stat strong { color: var(--ink); font-weight: 600; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-left: auto; }
 
     /* ---------- Work: chapters ---------- */
     .work .stage { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); padding: 36px 0 56px; align-items: start; }
@@ -182,6 +188,8 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
     .chap .on .n { color: var(--ink); font-weight: 700; }
     .chap .on .l { color: var(--soft); }
     .js-pin .chap .on .bar { display: block; }
+    .skipw { text-decoration: underline; text-underline-offset: 3px; }
+    .skipw:hover { color: var(--red); }
     .player { position: relative; aspect-ratio: 16 / 9; border-radius: clamp(16px, 2vw, 24px); overflow: hidden; background: var(--night); }
     .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
     .slide.on { opacity: 1; }
@@ -255,7 +263,7 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
     .oss, .contact { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
     /* Pinned chapters (wide screens only; set by script) */
-    .js-pin .work { height: calc(100vh + var(--n) * 62vh); }
+    .js-pin .work { height: calc(100vh + var(--n) * 40vh); }
     .js-pin .work .pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
     .js-pin .work .pin > .wrap { width: 100%; height: 100%; display: flex; flex-direction: column; }
     .js-pin .work .stage { flex: 1; align-items: center; padding: 20px 0; }
@@ -263,8 +271,9 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
 
     /* ---------- Phone ---------- */
     @media (max-width: 899px) {
-      .top { grid-template-columns: 1fr auto; height: 64px; }
-      .top nav { display: none; }
+      .top { grid-template-columns: 1fr auto; height: auto; padding: 16px 0 12px; row-gap: 12px; }
+      .top nav { grid-column: 1 / -1; }
+      .top ul { justify-content: flex-start; gap: 22px; font-size: 14px; }
       .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
       .speaker { display: grid; grid-template-columns: auto 1fr; gap: 0 16px; align-items: center; padding: 0 0 22px; }
       .avatar { grid-row: span 2; margin: 6px; }
@@ -278,7 +287,12 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
       .work .shead span:last-child { display: none; }
       .wave { height: 72px; gap: 2px; }
       .stat b { font-size: 36px; }
-      .herofoot .pill { margin-left: 0; }
+      .cta { margin-left: 0; }
+      .who { grid-column: 1; }
+      .who span { display: block; }
+      .who span::before { content: none; }
+      .wavehint { text-align: left; }
+      .hov { display: none; }
       .work .stage { grid-template-columns: minmax(0, 1fr); }
       .work .stage > .chapwrap { order: 2; }
       .chap button { padding: 12px 14px; grid-template-columns: 58px minmax(0, 1fr); }
@@ -289,15 +303,15 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
   </style>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to work</a>
+  <a class="skip" href="#open-source">Skip to open source</a>
   <div class="wrap">
     <header class="top">
       <span class="rec"><span class="rdot" aria-hidden="true"></span><span aria-hidden="true">REC&nbsp;&nbsp;<span data-clock>00:00:00</span></span></span>
       <a class="brand" href="/">Abdullah Butt</a>
       <nav aria-label="Sections">
         <ul>
-          <li><a href="#work">Work</a></li>
           <li><a href="#open-source">Open source</a></li>
+          <li><a href="#work">Work</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -309,12 +323,13 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
       <div class="hero">
         <div class="speaker">
           <div class="avatar"><Image src={me} alt={`Portrait of ${person.name}`} widths={[56, 112, 168]} sizes="56px" loading="eager" quality={80} /></div>
-          <b>ABDULLAH</b>
-          <p>AI Product Engineer<br />Open to remote roles</p>
+          <b>SPEAKING</b>
+          <p><span class="live"><span class="rdot" aria-hidden="true"></span>Open to remote roles</span></p>
         </div>
         <div class="transcript">
+          <h1 class="who">Muhammad Abdullah Butt <span>AI Product Engineer</span></h1>
           <span class="ts" aria-hidden="true">{lines[0].ts}</span>
-          <h1 class="cap"><span class="w" style="--i:0">Hi,</span> <span class="w" style="--i:1">I'm</span> <span class="sr">Muhammad </span><span class="w" style="--i:2">Abdullah<span class="sr"> Butt, AI Product Engineer</span>.</span></h1>
+          <p class="cap"><span class="w" style="--i:0">Hi,</span> <span class="w" style="--i:1">I'm</span> <span class="w" style="--i:2">Abdullah.</span></p>
           {lines.slice(1).map((l, li) => (
             <>
               <span class="ts" aria-hidden="true">{l.ts}</span>
@@ -332,6 +347,7 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
       </div>
 
       <div class="wavewrap" aria-hidden="true">
+        <p class="wavehint">Each bar is one merged fix<span class="hov"> · hover to read it</span></p>
         <div class="tip" data-tip><b></b><span></span></div>
         <div class="wave" data-wave>
           {bars.map((b, n) => b.it
@@ -340,16 +356,44 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
         </div>
       </div>
       <div class="herofoot">
-        <div class="stat"><b>{stats.prs}</b><span>fixes merged upstream.<br />Each bar above is one.</span></div>
-        <div class="stat"><b>{stats.projects}</b><span>open-source projects, incl.<br />Google, NVIDIA, Microsoft</span></div>
-        <a class="pill" href="#contact"><span class="rdot" aria-hidden="true"></span>Talk to me</a>
+        <div class="stat"><b>{stats.prs}</b><span>bug fixes accepted into AI tools<br />at <strong>Google, NVIDIA, Microsoft</strong></span></div>
+        <div class="stat"><b>{stats.projects}</b><span>open-source projects<br />I've contributed to</span></div>
+        <div class="cta">
+          <a class="pill line" href="#open-source">See the fixes</a>
+          <a class="pill" href={person.linkedin} rel="me">Message me on LinkedIn <span class="ar" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="oss" id="open-source" aria-labelledby="oss-h">
+      <div class="wrap">
+        <div class="shead"><span>02&nbsp;&nbsp;Open source</span><span>fixes.srt · {stats.prs} cues</span></div>
+        <div class="ossintro">
+          <h2 id="oss-h" class="rv">{stats.prs} fixes, merged into<br />the tools AI runs on.</h2>
+          <p class="rv" style="--d:1">I find bugs in open-source AI tools that companies depend on, and send the fix upstream. {stats.prs} merged into {stats.projects} projects, including Google, NVIDIA, Microsoft and Grafana, as of {asOf}.</p>
+        </div>
+        <ol class="cues">
+          {stats.latest.map((f, i) => (
+            <li class="cue rv" style={`--d:${i % 2}`}>
+              <a href={f.url}>
+                <span class="head"><b>{i + 1}</b><span>{day(f.date, { day: 'numeric', month: 'short', year: 'numeric' })} --&gt; merged</span></span>
+                <span class="ref">{f.ref.replace('#', ' #')}</span>
+                <span class="txt">{f.text}.</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div class="ossfoot">
+          <span>Showing the {stats.latest.length} most recent. The rest are on GitHub.</span>
+          <a class="pill" href={searchUrl}>All {stats.prs} on GitHub <span class="ar" aria-hidden="true"></span></a>
+        </div>
       </div>
     </section>
 
     <section class="work" id="work" aria-labelledby="work-h" style={`--n:${chapters.length}`} data-work>
       <div class="pin">
         <div class="wrap">
-          <div class="shead"><h2 id="work-h" class="sr">Things I've built</h2><span aria-hidden="true">02&nbsp;&nbsp;Things I've built</span><span>{chapters.length} chapters · scroll to play</span></div>
+          <div class="shead"><h2 id="work-h" class="sr">Things I've built</h2><span aria-hidden="true">03&nbsp;&nbsp;Things I've built</span><span>{chapters.length} chapters · scroll to play · <a class="skipw" href="#contact">skip to contact</a></span></div>
           <div class="stage">
             <div class="chapwrap">
               <ol class="chap" data-chap>
@@ -399,38 +443,13 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
       </div>
     </section>
 
-    <section class="oss" id="open-source" aria-labelledby="oss-h">
-      <div class="wrap">
-        <div class="shead"><span>03&nbsp;&nbsp;Open source</span><span>fixes.srt · {stats.prs} cues</span></div>
-        <div class="ossintro">
-          <h2 id="oss-h" class="rv">{stats.prs} fixes, merged into<br />the tools AI runs on.</h2>
-          <p class="rv" style="--d:1">I find bugs in open-source AI tools that companies depend on, and send the fix upstream. {stats.prs} merged into {stats.projects} projects, including Google, NVIDIA, Microsoft and Grafana, as of {asOf}.</p>
-        </div>
-        <ol class="cues">
-          {stats.latest.map((f, i) => (
-            <li class="cue rv" style={`--d:${i % 2}`}>
-              <a href={f.url}>
-                <span class="head"><b>{i + 1}</b><span>{day(f.date, { day: 'numeric', month: 'short', year: 'numeric' })} --&gt; merged</span></span>
-                <span class="ref">{f.ref.replace('#', ' #')}</span>
-                <span class="txt">{f.text}.</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <div class="ossfoot">
-          <span>Showing the {stats.latest.length} most recent. The rest are on GitHub.</span>
-          <a class="pill" href={searchUrl}>All {stats.prs} on GitHub <span class="ar" aria-hidden="true"></span></a>
-        </div>
-      </div>
-    </section>
-
     <section class="contact" id="contact" aria-labelledby="contact-h">
       <div class="wrap">
         <div class="shead"><span>04&nbsp;&nbsp;Contact</span><span>listening…</span></div>
         <div class="body">
           <div>
             <h2 id="contact-h" class="rv">Your turn<i>.</i></h2>
-            <p class="rv" style="--d:1">Hiring an AI Product Engineer, or have a voice or agent product that needs building? Say hello.</p>
+            <p class="rv" style="--d:1">I'm Muhammad Abdullah Butt, an AI Product Engineer. I build voice and agent products end to end, from speech input to the database, and I fix bugs in the open-source AI tools other teams depend on. Hiring, or have a product that needs building? Say hello.</p>
             <div class="row rv" style="--d:2">
               <a class="pill line" href={person.github} rel="me">GitHub <span class="ar" aria-hidden="true"></span></a>
               {person.upwork && <a class="pill line" href={person.upwork} rel="me">Upwork <span class="ar" aria-hidden="true"></span></a>}
@@ -531,7 +550,11 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
           if (pinned()) {
             var top = work.getBoundingClientRect().top + scrollY, span = work.offsetHeight - innerHeight;
             scrollTo({ top: top + span * (i + 0.15) / n, behavior: 'smooth' });
-          } else { setActive(i); scrub.style.setProperty('--p', (i + 1) / n); }
+          } else {
+            setActive(i); scrub.style.setProperty('--p', (i + 1) / n);
+            var pl = document.getElementById('player'), pr = pl.getBoundingClientRect();
+            if (pr.top < 0 || pr.bottom > innerHeight) pl.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+          }
         });
       });
       if (pinned()) idle(frame);
