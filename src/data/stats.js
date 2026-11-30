@@ -1,7 +1,9 @@
 import { fallbackStats, fixes } from './site.js';
 
 // Written daily by the profile README workflow (1AbdullahButt/1AbdullahButt).
-const STATS_JSON = 'https://raw.githubusercontent.com/1AbdullahButt/1AbdullahButt/main/assets/stats.json';
+// Read through the contents API: raw.githubusercontent.com caches for ~5 minutes, and a deploy
+// hook fires right after the workflow pushes.
+const STATS_JSON = 'https://api.github.com/repos/1AbdullahButt/1AbdullahButt/contents/assets/stats.json';
 const QUERY = 'author:1AbdullahButt is:pr is:merged -user:1AbdullahButt -user:abdullahbutt-labs';
 
 const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'personal-site-build' };
@@ -14,7 +16,7 @@ const fromFixes = () =>
   fixes.map((f) => ({ ref: f.ref, url: f.url, date: f.date, title: f.text })).sort((a, b) => a.date.localeCompare(b.date));
 
 async function readProfileStats() {
-  const res = await fetch(STATS_JSON, { headers: { 'User-Agent': 'personal-site-build' }, signal: AbortSignal.timeout(10000) });
+  const res = await fetch(STATS_JSON, { headers: { ...headers, Accept: 'application/vnd.github.raw+json' }, signal: AbortSignal.timeout(10000) });
   if (!res.ok) throw new Error(`stats.json ${res.status}`);
   const s = await res.json();
   if (!(s.merged_prs > 0) || !(s.projects > 0)) throw new Error('stats.json missing numbers');
