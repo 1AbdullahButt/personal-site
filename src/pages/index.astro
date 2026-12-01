@@ -299,6 +299,50 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
       .ossintro, .contact .body { grid-template-columns: minmax(0, 1fr); }
       .cues { grid-template-columns: minmax(0, 1fr); }
       .mic { margin: 30px auto 50px; }
+
+      /* Phone: one tidy column, text flows as sentences, less scrolling */
+      .hero { padding-top: 22px; }
+      .speaker { gap: 0 12px; padding-bottom: 16px; }
+      .avatar, .avatar img { width: 40px; height: 40px; }
+      .avatar { margin: 5px; }
+      .avatar::after { inset: -5px; }
+      .speaker b { font-size: 11px; }
+      .speaker p { font-size: 13px; }
+      .who { font-size: 18px; margin-bottom: 14px; }
+      .transcript { display: block; }
+      .transcript .cap { display: inline; font-size: clamp(26px, 7.3vw, 40px); line-height: 1.14; }
+      .transcript .who + .ts + .cap { display: block; margin-bottom: 6px; }
+      .transcript .cap:not(:last-child)::after { content: ' '; }
+      .wavewrap { margin-top: 28px; }
+      .wave { height: 60px; }
+      .herofoot { gap: 14px 24px; padding: 22px 0 36px; }
+      .stat { gap: 12px; }
+      .stat b { font-size: 34px; min-width: 1.6em; }
+      .cta { width: 100%; margin-top: 6px; }
+      .cta .pill { flex: 1 1 100%; justify-content: center; }
+      .oss h2 { font-size: clamp(32px, 9vw, 44px); }
+      .oss h2 br { display: none; }
+      .ossintro { gap: 0; padding: 28px 0 30px; }
+      .ossintro p { font-size: 16px; }
+      .cues { gap: 10px; }
+      .cues li:nth-child(n+6) { display: none; }
+      .cue a { padding: 16px 18px 18px; border-radius: 14px; }
+      .cue .ref { margin-top: 12px; }
+      .cue .txt { font-size: 17px; margin-top: 6px; }
+      .ossfoot { padding: 28px 0 44px; }
+      .ossfoot .pill { width: 100%; justify-content: center; }
+      .work .stage { padding: 24px 0 40px; gap: 24px; }
+      .chap button { padding: 10px 12px; }
+      .chap .n { font-size: 19px; }
+      .chap .l { font-size: 13px; }
+      .meta { margin-top: 16px; }
+      .info .what { font-size: 16px; }
+      .contact .body { gap: 0; padding: 36px 0 28px; }
+      .contact h2 { font-size: clamp(56px, 17vw, 80px); }
+      .contact p { font-size: 17px; margin-top: 18px; }
+      .contact .row .pill { flex: 1 1 auto; justify-content: center; }
+      .mic { width: 150px; margin: 44px auto 36px; font-size: 17px; }
+      .mic::after { inset: -32px; }
     }
   </style>
 </head>
@@ -369,7 +413,7 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
       <div class="wrap">
         <div class="shead"><span>02&nbsp;&nbsp;Open source</span><span>fixes.srt · {stats.prs} cues</span></div>
         <div class="ossintro">
-          <h2 id="oss-h" class="rv">{stats.prs} fixes, merged into<br />the tools AI runs on.</h2>
+          <h2 id="oss-h" class="rv">{stats.prs} fixes, merged into <br />the tools AI runs on.</h2>
           <p class="rv" style="--d:1">I find bugs in open-source AI tools that companies depend on, and send the fix upstream. {stats.prs} merged into {stats.projects} projects, including Google, NVIDIA, Microsoft and Grafana, as of {asOf}.</p>
         </div>
         <ol class="cues">
@@ -384,7 +428,7 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
           ))}
         </ol>
         <div class="ossfoot">
-          <span>Showing the {stats.latest.length} most recent. The rest are on GitHub.</span>
+          <span>The newest fixes. All {stats.prs} are on GitHub.</span>
           <a class="pill" href={searchUrl}>All {stats.prs} on GitHub <span class="ar" aria-hidden="true"></span></a>
         </div>
       </div>
@@ -455,7 +499,7 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
               {person.upwork && <a class="pill line" href={person.upwork} rel="me">Upwork <span class="ar" aria-hidden="true"></span></a>}
             </div>
           </div>
-          <a class="mic" href={person.linkedin} rel="me">Message me<br />on LinkedIn <span class="ar" aria-hidden="true"></span></a>
+          <a class="mic" href={person.linkedin} rel="me"><span>Message me<br />on LinkedIn <span class="ar" aria-hidden="true"></span></span></a>
         </div>
         <p class="tools"><b>Tools:</b> {stack.join(' · ')}</p>
         <footer>

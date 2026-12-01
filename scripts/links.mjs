@@ -12,7 +12,10 @@ const hint = '<span class="sr"> (opens in a new tab)</span>';
 for (const page of pages) {
   const file = join(dist, String(page));
   let count = 0;
-  const html = readFileSync(file, 'utf8').replace(/<a(\s[^>]*)>([\s\S]*?)<\/a>/g, (whole, attrs, inner) => {
+  // Attribute values are matched as whole quoted strings, so a ">" inside one (a PR title like
+  // "Claude Code's <synthetic> notices") can't end the tag early.
+  const tag = /<a((?:\s+[^\s"'>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*>([\s\S]*?)<\/a>/g;
+  const html = readFileSync(file, 'utf8').replace(tag, (whole, attrs, inner) => {
     const href = (attrs.match(/\shref="([^"]*)"/) || [])[1] || '';
     if (!/^https?:\/\//i.test(href) || new URL(href).host === site) return whole;
     let a = attrs.replace(/\starget="[^"]*"/, '');
