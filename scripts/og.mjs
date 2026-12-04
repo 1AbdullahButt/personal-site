@@ -38,7 +38,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.
   <text x="182" y="132" font-family="${mono}" font-size="15" fill="${mute}" letter-spacing="1.5">ABDULLAH · AI PRODUCT ENGINEER</text>
   <text x="182" y="158" font-family="${font}" font-size="17" fill="${soft}">Open to remote roles</text>
   <text x="72" y="282" font-family="${font}" font-weight="700" font-size="76" letter-spacing="-3" fill="${ink}">Hi, I'm Abdullah<tspan fill="${red}">.</tspan></text>
-  <text x="72" y="358" font-family="${font}" font-weight="700" font-size="48" letter-spacing="-1.5" fill="${ink}">I build AI products that listen<tspan fill="${ghost}">, and fix the tools</tspan></text>
+  <text x="72" y="358" font-family="${font}" font-weight="700" font-size="48" letter-spacing="-1.5" fill="${ink}">I build AI products end to end<tspan fill="${ghost}">, and fix the tools</tspan></text>
   ${bars}
   <text x="72" y="584" font-family="${font}" font-weight="700" font-size="40" letter-spacing="-1.5" fill="${ink}">${prs}</text>
   <text x="${72 + String(prs).length * 24 + 14}" y="582" font-family="${font}" font-size="18" fill="${soft}">fixes merged upstream</text>

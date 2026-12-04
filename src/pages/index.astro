@@ -44,7 +44,7 @@ const jsonLd = {
     url: canonical,
     image: ogImage,
     sameAs,
-    knowsAbout: ['AI engineering', 'LLM applications', 'Voice AI', 'AI agents', 'Open source', 'Python', 'TypeScript'],
+    knowsAbout: ['AI engineering', 'LLM applications', 'AI agents', 'Voice AI', 'Data pipelines', 'Open source', 'Python', 'TypeScript'],
   },
 };
 
@@ -56,8 +56,8 @@ const fontCss = `@font-face{font-family:'Schibsted';src:url(${sansUrl}) format('
 // The intro, as caption lines. Words settle from grey to black as they are "recognised".
 const lines = [
   { ts: '00:00:01', words: [] }, // the h1, rendered separately
-  { ts: '00:00:03', words: 'I build AI products that listen:'.split(' ') },
-  { ts: '00:00:06', words: 'voice in, clean data out.'.split(' ') },
+  { ts: '00:00:03', words: 'I build AI products end to end:'.split(' ') },
+  { ts: '00:00:06', words: 'agents, voice, data pipelines.'.split(' ') },
   { ts: '00:00:09', words: 'And I fix the open-source'.split(' ') },
   { ts: '00:00:12', words: 'tools they run on.'.split(' ') },
 ];
@@ -159,7 +159,7 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
 
     .wavewrap { position: relative; margin-top: clamp(32px, 3.6vw, 52px); }
     .wavehint { margin: 0 0 10px; text-align: right; font: 400 12px/1 var(--mono); color: var(--mute); }
-    .wave { display: flex; align-items: center; gap: clamp(2px, .42vw, 6px); height: 88px; }
+    .wave { display: flex; align-items: center; overflow: hidden; gap: clamp(2px, .42vw, 6px); height: 88px; }
     .wave > * { flex: 1 1 0; min-width: 2px; height: calc(var(--h) * 1%); border-radius: 99px; background: var(--ink); transform-origin: 50% 50%; transition: background .15s; }
     .wave > a:hover { background: var(--red); }
     .wave > .last { background: var(--red); }
@@ -314,7 +314,8 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
       .transcript .who + .ts + .cap { display: block; margin-bottom: 6px; }
       .transcript .cap:not(:last-child)::after { content: ' '; }
       .wavewrap { margin-top: 28px; }
-      .wave { height: 60px; }
+      .wave { height: 60px; gap: 1px; }
+      .wave > * { min-width: 0; }
       .herofoot { gap: 14px 24px; padding: 22px 0 36px; }
       .stat { gap: 12px; }
       .stat b { font-size: 34px; min-width: 1.6em; }
@@ -460,7 +461,7 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
                     {shot(p.image)
                       ? <Image src={shot(p.image)} alt={p.alt} widths={[640, 960, 1400]} sizes="(max-width: 899px) 92vw, 52vw" quality={76} loading={i === 0 ? 'eager' : 'lazy'} style={`object-position:${p.pos}`} />
                       : <div class="audio">
-                          <span class="mono">Audio only · no screen to show</span>
+                          <span class="mono">No screen · {p.channel}</span>
                           <strong>{p.short}.</strong>
                           <span class="mini" aria-hidden="true">{[38, 70, 52, 90, 44, 76, 30, 62, 96, 48, 72, 36, 58, 84, 40, 66, 28, 54].map((h) => <i style={`--h:${h}`}></i>)}</span>
                         </div>}
@@ -493,7 +494,7 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
         <div class="body">
           <div>
             <h2 id="contact-h" class="rv">Your turn<i>.</i></h2>
-            <p class="rv" style="--d:1">I'm Muhammad Abdullah Butt, an AI Product Engineer. I build voice and agent products end to end, from speech input to the database, and I fix bugs in the open-source AI tools other teams depend on. Hiring, or have a product that needs building? Say hello.</p>
+            <p class="rv" style="--d:1">I'm Muhammad Abdullah Butt, an AI Product Engineer. I build AI products end to end, from agents and voice interfaces to the data pipelines and database behind them, and I fix bugs in the open-source AI tools other teams depend on. Hiring, or have a product that needs building? Say hello.</p>
             <div class="row rv" style="--d:2">
               <a class="pill line" href={person.github} rel="me">GitHub <span class="ar" aria-hidden="true"></span></a>
               {person.upwork && <a class="pill line" href={person.upwork} rel="me">Upwork <span class="ar" aria-hidden="true"></span></a>}

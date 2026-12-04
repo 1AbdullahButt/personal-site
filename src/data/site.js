@@ -10,7 +10,7 @@ export const person = {
 
 export const title = 'Muhammad Abdullah Butt, AI Product Engineer';
 export const description =
-  'Muhammad Abdullah Butt, AI Product Engineer open to remote roles. Builds voice AI products, with 80+ fixes merged into AI tools at Google, NVIDIA and Microsoft.';
+  'Muhammad Abdullah Butt, AI Product Engineer open to remote roles. Builds AI agents and data products; 80+ fixes merged into Google, NVIDIA and Microsoft tools.';
 
 // Used when the GitHub API is unreachable at build time.
 export const fallbackStats = { prs: 80, projects: 51, asOf: '2026-11-30' };
@@ -29,7 +29,7 @@ export const fixes = [
 
 export const projects = [
   {
-    name: 'WhatsApp, AWS and n8n agents', short: 'Repairs reported by voice note', tag: 'demo',
+    name: 'WhatsApp, AWS and n8n agents', short: 'Agents for repair tickets and invoice checks', channel: 'runs inside WhatsApp', tag: 'demo',
     repo: 'https://github.com/1AbdullahButt/whatsapp-aws-n8n-agents',
     what: 'Tenants report a repair by WhatsApp text or voice note and get a ticket back. A second agent reads supplier invoices and flags duplicates.',
     stack: 'FastAPI · AWS Lambda, SQS with dead-letter queues, DynamoDB, S3 · n8n · 99 of 108 invoice fields extracted correctly',
@@ -60,7 +60,7 @@ export const projects = [
     stack: 'FastAPI · SQLite atomic transfers · passes all 25 black-box grader checks',
   },
   {
-    name: 'AI Voice Orders', short: 'Phones customers and updates the order', repo: 'https://github.com/1AbdullahButt/AI-Voice-Order-Management',
+    name: 'AI Voice Orders', short: 'Phones customers and updates the order', channel: 'runs over phone calls', repo: 'https://github.com/1AbdullahButt/AI-Voice-Order-Management',
     what: 'Phones customers, listens to their answer and updates their order.',
     stack: 'Flask · Twilio · Whisper · GPT-4o',
   },
