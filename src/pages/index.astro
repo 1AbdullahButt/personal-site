@@ -111,6 +111,8 @@ const totalWords = 3 + lines.reduce((n, l) => n + l.words.length, 0);
       --mono: 'JBMono', Consolas, Menlo, monospace;
     }
     * { box-sizing: border-box; }
+    /* Nothing may widen the page sideways, not even elements a browser extension injects: on phones that makes Chrome zoom the whole page out. clip (unlike hidden) keeps position: sticky working. */
+    html, body { overflow-x: clip; }
     html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
     body { margin: 0; font: 400 17px/1.55 'Schibsted', Arial, sans-serif; background: var(--paper); }
     a { color: inherit; text-decoration: none; }
